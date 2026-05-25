@@ -881,6 +881,136 @@
       .cred-table td { border: none; padding: 2px 0; }
       .cred-table tr td:first-child { width: auto; font-size: 12px; }
     }
+
+    /* ── PDF / PRINT 전용 ── */
+    @page {
+      size: A4;
+      margin: 14mm 12mm;
+    }
+    @media print {
+      *, *::before, *::after {
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+        transition: none !important;
+        animation: none !important;
+        backdrop-filter: none !important;
+        -webkit-backdrop-filter: none !important;
+      }
+
+      html, body {
+        background: var(--bg) !important;
+        font-size: 11pt;
+      }
+
+      /* reveal 애니메이션 강제 노출 */
+      .reveal {
+        opacity: 1 !important;
+        transform: none !important;
+      }
+
+      /* 상단 고정 네비게이션 숨김 */
+      nav, #nav { display: none !important; }
+
+      /* 컨테이너 폭 해제 */
+      .container, .container-narrow {
+        max-width: none !important;
+        padding: 0 !important;
+      }
+
+      /* 커버: 첫 페이지 */
+      .cover {
+        padding: 0 0 16mm !important;
+        page-break-after: always;
+        break-after: page;
+      }
+      .cover-grid {
+        grid-template-columns: 1fr 1fr !important;
+        gap: 24px !important;
+        align-items: start !important;
+      }
+      .cover-title {
+        font-size: 32pt !important;
+        line-height: 1.1 !important;
+        white-space: normal !important;
+        margin-bottom: 14px !important;
+      }
+      .cover-tag {
+        font-size: 14pt !important;
+        line-height: 1.4 !important;
+        margin-bottom: 20px !important;
+      }
+      .cover-name-val { font-size: 20pt !important; margin-bottom: 20px !important; }
+      .cover-number { display: none !important; }
+      .about-image { max-width: 200px !important; }
+
+      /* 섹션 분기: 각 섹션은 새 페이지에서 시작 */
+      section {
+        padding: 0 0 8mm !important;
+        page-break-before: always;
+        break-before: page;
+      }
+      section.cover {
+        page-break-before: avoid;
+        break-before: auto;
+      }
+
+      .section-divider { display: none !important; }
+      .sec-head { margin-bottom: 18px !important; }
+      .sec-title {
+        font-size: 24pt !important;
+        line-height: 1.1 !important;
+        margin-bottom: 12px !important;
+      }
+      .sec-label { font-size: 9pt !important; margin-bottom: 8px !important; }
+      .sec-desc { font-size: 11pt !important; line-height: 1.5 !important; }
+
+      /* 블록 단위로 페이지 분리 방지 */
+      .exp-item,
+      .kpi-card,
+      .skill-card,
+      .skill-block,
+      .story-section,
+      .shot-card,
+      .stack-row,
+      .about-stat,
+      .cred-table tr,
+      .proj-meta-item,
+      h1, h2, h3, h4 {
+        page-break-inside: avoid;
+        break-inside: avoid;
+      }
+
+      /* 이미지: 페이지 안에 들어가도록 크기 제한 */
+      img {
+        max-width: 100% !important;
+        max-height: 16cm !important;
+        page-break-inside: avoid;
+        break-inside: avoid;
+      }
+      .shot-frame {
+        max-height: 14cm !important;
+        overflow: hidden;
+      }
+
+      /* 프로젝트 스토리 섹션 간격 축소 */
+      .story-section {
+        padding: 12px 0 !important;
+        gap: 12px !important;
+        margin-bottom: 0 !important;
+      }
+
+      /* 호버 효과 제거 */
+      .shot-card:hover,
+      .skill-card:hover,
+      .kpi-card:hover,
+      a:hover {
+        transform: none !important;
+        box-shadow: none !important;
+      }
+
+      /* URL은 인쇄하지 않음 */
+      a[href]::after { content: none !important; }
+    }
   </style>
 </head>
 <body>
